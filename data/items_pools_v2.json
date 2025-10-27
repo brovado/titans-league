@@ -1,0 +1,2280 @@
+{
+  "version": "2.0",
+  "note": "Wildcard pool with rarity weights.",
+  "pools": {
+    "*": [
+      {
+        "item_id": "sw_PU_C_0001",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_PU_C_0002",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_PU_C_0003",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_PU_U_0004",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_PU_U_0005",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_PU_U_0006",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_PU_R_0007",
+        "weight": 30
+      },
+      {
+        "item_id": "sw_PU_R_0008",
+        "weight": 30
+      },
+      {
+        "item_id": "sw_PU_E_0009",
+        "weight": 12
+      },
+      {
+        "item_id": "sw_PU_E_0010",
+        "weight": 12
+      },
+      {
+        "item_id": "sw_PU_L_0011",
+        "weight": 4
+      },
+      {
+        "item_id": "sw_TR_C_0012",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_TR_C_0013",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_TR_C_0014",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_TR_U_0015",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_TR_U_0016",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_TR_U_0017",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_TR_R_0018",
+        "weight": 30
+      },
+      {
+        "item_id": "sw_TR_R_0019",
+        "weight": 30
+      },
+      {
+        "item_id": "sw_TR_E_0020",
+        "weight": 12
+      },
+      {
+        "item_id": "sw_TR_E_0021",
+        "weight": 12
+      },
+      {
+        "item_id": "sw_TR_L_0022",
+        "weight": 4
+      },
+      {
+        "item_id": "sw_SU_C_0023",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_SU_C_0024",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_SU_C_0025",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_SU_U_0026",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_SU_U_0027",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_SU_U_0028",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_SU_R_0029",
+        "weight": 30
+      },
+      {
+        "item_id": "sw_SU_R_0030",
+        "weight": 30
+      },
+      {
+        "item_id": "sw_SU_E_0031",
+        "weight": 12
+      },
+      {
+        "item_id": "sw_SU_E_0032",
+        "weight": 12
+      },
+      {
+        "item_id": "sw_SU_L_0033",
+        "weight": 4
+      },
+      {
+        "item_id": "sw_ST_C_0034",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_ST_C_0035",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_ST_C_0036",
+        "weight": 100
+      },
+      {
+        "item_id": "sw_ST_U_0037",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_ST_U_0038",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_ST_U_0039",
+        "weight": 60
+      },
+      {
+        "item_id": "sw_ST_R_0040",
+        "weight": 30
+      },
+      {
+        "item_id": "sw_ST_R_0041",
+        "weight": 30
+      },
+      {
+        "item_id": "sw_ST_E_0042",
+        "weight": 12
+      },
+      {
+        "item_id": "sw_ST_E_0043",
+        "weight": 12
+      },
+      {
+        "item_id": "sw_ST_L_0044",
+        "weight": 4
+      },
+      {
+        "item_id": "ic_ST_C_0045",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_ST_C_0046",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_ST_C_0047",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_ST_U_0048",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_ST_U_0049",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_ST_U_0050",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_ST_R_0051",
+        "weight": 30
+      },
+      {
+        "item_id": "ic_ST_R_0052",
+        "weight": 30
+      },
+      {
+        "item_id": "ic_ST_E_0053",
+        "weight": 12
+      },
+      {
+        "item_id": "ic_ST_E_0054",
+        "weight": 12
+      },
+      {
+        "item_id": "ic_ST_L_0055",
+        "weight": 4
+      },
+      {
+        "item_id": "ic_SU_C_0056",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_SU_C_0057",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_SU_C_0058",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_SU_U_0059",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_SU_U_0060",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_SU_U_0061",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_SU_R_0062",
+        "weight": 30
+      },
+      {
+        "item_id": "ic_SU_R_0063",
+        "weight": 30
+      },
+      {
+        "item_id": "ic_SU_E_0064",
+        "weight": 12
+      },
+      {
+        "item_id": "ic_SU_E_0065",
+        "weight": 12
+      },
+      {
+        "item_id": "ic_SU_L_0066",
+        "weight": 4
+      },
+      {
+        "item_id": "ic_BO_C_0067",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_BO_C_0068",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_BO_C_0069",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_BO_U_0070",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_BO_U_0071",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_BO_U_0072",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_BO_R_0073",
+        "weight": 30
+      },
+      {
+        "item_id": "ic_BO_R_0074",
+        "weight": 30
+      },
+      {
+        "item_id": "ic_BO_E_0075",
+        "weight": 12
+      },
+      {
+        "item_id": "ic_BO_E_0076",
+        "weight": 12
+      },
+      {
+        "item_id": "ic_BO_L_0077",
+        "weight": 4
+      },
+      {
+        "item_id": "ic_PU_C_0078",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_PU_C_0079",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_PU_C_0080",
+        "weight": 100
+      },
+      {
+        "item_id": "ic_PU_U_0081",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_PU_U_0082",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_PU_U_0083",
+        "weight": 60
+      },
+      {
+        "item_id": "ic_PU_R_0084",
+        "weight": 30
+      },
+      {
+        "item_id": "ic_PU_R_0085",
+        "weight": 30
+      },
+      {
+        "item_id": "ic_PU_E_0086",
+        "weight": 12
+      },
+      {
+        "item_id": "ic_PU_E_0087",
+        "weight": 12
+      },
+      {
+        "item_id": "ic_PU_L_0088",
+        "weight": 4
+      },
+      {
+        "item_id": "de_BO_C_0089",
+        "weight": 100
+      },
+      {
+        "item_id": "de_BO_C_0090",
+        "weight": 100
+      },
+      {
+        "item_id": "de_BO_C_0091",
+        "weight": 100
+      },
+      {
+        "item_id": "de_BO_U_0092",
+        "weight": 60
+      },
+      {
+        "item_id": "de_BO_U_0093",
+        "weight": 60
+      },
+      {
+        "item_id": "de_BO_U_0094",
+        "weight": 60
+      },
+      {
+        "item_id": "de_BO_R_0095",
+        "weight": 30
+      },
+      {
+        "item_id": "de_BO_R_0096",
+        "weight": 30
+      },
+      {
+        "item_id": "de_BO_E_0097",
+        "weight": 12
+      },
+      {
+        "item_id": "de_BO_E_0098",
+        "weight": 12
+      },
+      {
+        "item_id": "de_BO_L_0099",
+        "weight": 4
+      },
+      {
+        "item_id": "de_MA_C_0100",
+        "weight": 100
+      },
+      {
+        "item_id": "de_MA_C_0101",
+        "weight": 100
+      },
+      {
+        "item_id": "de_MA_C_0102",
+        "weight": 100
+      },
+      {
+        "item_id": "de_MA_U_0103",
+        "weight": 60
+      },
+      {
+        "item_id": "de_MA_U_0104",
+        "weight": 60
+      },
+      {
+        "item_id": "de_MA_U_0105",
+        "weight": 60
+      },
+      {
+        "item_id": "de_MA_R_0106",
+        "weight": 30
+      },
+      {
+        "item_id": "de_MA_R_0107",
+        "weight": 30
+      },
+      {
+        "item_id": "de_MA_E_0108",
+        "weight": 12
+      },
+      {
+        "item_id": "de_MA_E_0109",
+        "weight": 12
+      },
+      {
+        "item_id": "de_MA_L_0110",
+        "weight": 4
+      },
+      {
+        "item_id": "de_TR_C_0111",
+        "weight": 100
+      },
+      {
+        "item_id": "de_TR_C_0112",
+        "weight": 100
+      },
+      {
+        "item_id": "de_TR_C_0113",
+        "weight": 100
+      },
+      {
+        "item_id": "de_TR_U_0114",
+        "weight": 60
+      },
+      {
+        "item_id": "de_TR_U_0115",
+        "weight": 60
+      },
+      {
+        "item_id": "de_TR_U_0116",
+        "weight": 60
+      },
+      {
+        "item_id": "de_TR_R_0117",
+        "weight": 30
+      },
+      {
+        "item_id": "de_TR_R_0118",
+        "weight": 30
+      },
+      {
+        "item_id": "de_TR_E_0119",
+        "weight": 12
+      },
+      {
+        "item_id": "de_TR_E_0120",
+        "weight": 12
+      },
+      {
+        "item_id": "de_TR_L_0121",
+        "weight": 4
+      },
+      {
+        "item_id": "de_SU_C_0122",
+        "weight": 100
+      },
+      {
+        "item_id": "de_SU_C_0123",
+        "weight": 100
+      },
+      {
+        "item_id": "de_SU_C_0124",
+        "weight": 100
+      },
+      {
+        "item_id": "de_SU_U_0125",
+        "weight": 60
+      },
+      {
+        "item_id": "de_SU_U_0126",
+        "weight": 60
+      },
+      {
+        "item_id": "de_SU_U_0127",
+        "weight": 60
+      },
+      {
+        "item_id": "de_SU_R_0128",
+        "weight": 30
+      },
+      {
+        "item_id": "de_SU_R_0129",
+        "weight": 30
+      },
+      {
+        "item_id": "de_SU_E_0130",
+        "weight": 12
+      },
+      {
+        "item_id": "de_SU_E_0131",
+        "weight": 12
+      },
+      {
+        "item_id": "de_SU_L_0132",
+        "weight": 4
+      },
+      {
+        "item_id": "fo_TR_C_0133",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_TR_C_0134",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_TR_C_0135",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_TR_U_0136",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_TR_U_0137",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_TR_U_0138",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_TR_R_0139",
+        "weight": 30
+      },
+      {
+        "item_id": "fo_TR_R_0140",
+        "weight": 30
+      },
+      {
+        "item_id": "fo_TR_E_0141",
+        "weight": 12
+      },
+      {
+        "item_id": "fo_TR_E_0142",
+        "weight": 12
+      },
+      {
+        "item_id": "fo_TR_L_0143",
+        "weight": 4
+      },
+      {
+        "item_id": "fo_HA_C_0144",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_HA_C_0145",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_HA_C_0146",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_HA_U_0147",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_HA_U_0148",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_HA_U_0149",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_HA_R_0150",
+        "weight": 30
+      },
+      {
+        "item_id": "fo_HA_R_0151",
+        "weight": 30
+      },
+      {
+        "item_id": "fo_HA_E_0152",
+        "weight": 12
+      },
+      {
+        "item_id": "fo_HA_E_0153",
+        "weight": 12
+      },
+      {
+        "item_id": "fo_HA_L_0154",
+        "weight": 4
+      },
+      {
+        "item_id": "fo_SU_C_0155",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_SU_C_0156",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_SU_C_0157",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_SU_U_0158",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_SU_U_0159",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_SU_U_0160",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_SU_R_0161",
+        "weight": 30
+      },
+      {
+        "item_id": "fo_SU_R_0162",
+        "weight": 30
+      },
+      {
+        "item_id": "fo_SU_E_0163",
+        "weight": 12
+      },
+      {
+        "item_id": "fo_SU_E_0164",
+        "weight": 12
+      },
+      {
+        "item_id": "fo_SU_L_0165",
+        "weight": 4
+      },
+      {
+        "item_id": "fo_MA_C_0166",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_MA_C_0167",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_MA_C_0168",
+        "weight": 100
+      },
+      {
+        "item_id": "fo_MA_U_0169",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_MA_U_0170",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_MA_U_0171",
+        "weight": 60
+      },
+      {
+        "item_id": "fo_MA_R_0172",
+        "weight": 30
+      },
+      {
+        "item_id": "fo_MA_R_0173",
+        "weight": 30
+      },
+      {
+        "item_id": "fo_MA_E_0174",
+        "weight": 12
+      },
+      {
+        "item_id": "fo_MA_E_0175",
+        "weight": 12
+      },
+      {
+        "item_id": "fo_MA_L_0176",
+        "weight": 4
+      },
+      {
+        "item_id": "ru_CO_C_0177",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_CO_C_0178",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_CO_C_0179",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_CO_U_0180",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_CO_U_0181",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_CO_U_0182",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_CO_R_0183",
+        "weight": 30
+      },
+      {
+        "item_id": "ru_CO_R_0184",
+        "weight": 30
+      },
+      {
+        "item_id": "ru_CO_E_0185",
+        "weight": 12
+      },
+      {
+        "item_id": "ru_CO_E_0186",
+        "weight": 12
+      },
+      {
+        "item_id": "ru_CO_L_0187",
+        "weight": 4
+      },
+      {
+        "item_id": "ru_HA_C_0188",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_HA_C_0189",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_HA_C_0190",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_HA_U_0191",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_HA_U_0192",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_HA_U_0193",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_HA_R_0194",
+        "weight": 30
+      },
+      {
+        "item_id": "ru_HA_R_0195",
+        "weight": 30
+      },
+      {
+        "item_id": "ru_HA_E_0196",
+        "weight": 12
+      },
+      {
+        "item_id": "ru_HA_E_0197",
+        "weight": 12
+      },
+      {
+        "item_id": "ru_HA_L_0198",
+        "weight": 4
+      },
+      {
+        "item_id": "ru_TR_C_0199",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_TR_C_0200",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_TR_C_0201",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_TR_U_0202",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_TR_U_0203",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_TR_U_0204",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_TR_R_0205",
+        "weight": 30
+      },
+      {
+        "item_id": "ru_TR_R_0206",
+        "weight": 30
+      },
+      {
+        "item_id": "ru_TR_E_0207",
+        "weight": 12
+      },
+      {
+        "item_id": "ru_TR_E_0208",
+        "weight": 12
+      },
+      {
+        "item_id": "ru_TR_L_0209",
+        "weight": 4
+      },
+      {
+        "item_id": "ru_MA_C_0210",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_MA_C_0211",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_MA_C_0212",
+        "weight": 100
+      },
+      {
+        "item_id": "ru_MA_U_0213",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_MA_U_0214",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_MA_U_0215",
+        "weight": 60
+      },
+      {
+        "item_id": "ru_MA_R_0216",
+        "weight": 30
+      },
+      {
+        "item_id": "ru_MA_R_0217",
+        "weight": 30
+      },
+      {
+        "item_id": "ru_MA_E_0218",
+        "weight": 12
+      },
+      {
+        "item_id": "ru_MA_E_0219",
+        "weight": 12
+      },
+      {
+        "item_id": "ru_MA_L_0220",
+        "weight": 4
+      },
+      {
+        "item_id": "ca_ST_C_0221",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_ST_C_0222",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_ST_C_0223",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_ST_U_0224",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_ST_U_0225",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_ST_U_0226",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_ST_R_0227",
+        "weight": 30
+      },
+      {
+        "item_id": "ca_ST_R_0228",
+        "weight": 30
+      },
+      {
+        "item_id": "ca_ST_E_0229",
+        "weight": 12
+      },
+      {
+        "item_id": "ca_ST_E_0230",
+        "weight": 12
+      },
+      {
+        "item_id": "ca_ST_L_0231",
+        "weight": 4
+      },
+      {
+        "item_id": "ca_TR_C_0232",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_TR_C_0233",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_TR_C_0234",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_TR_U_0235",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_TR_U_0236",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_TR_U_0237",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_TR_R_0238",
+        "weight": 30
+      },
+      {
+        "item_id": "ca_TR_R_0239",
+        "weight": 30
+      },
+      {
+        "item_id": "ca_TR_E_0240",
+        "weight": 12
+      },
+      {
+        "item_id": "ca_TR_E_0241",
+        "weight": 12
+      },
+      {
+        "item_id": "ca_TR_L_0242",
+        "weight": 4
+      },
+      {
+        "item_id": "ca_PU_C_0243",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_PU_C_0244",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_PU_C_0245",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_PU_U_0246",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_PU_U_0247",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_PU_U_0248",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_PU_R_0249",
+        "weight": 30
+      },
+      {
+        "item_id": "ca_PU_R_0250",
+        "weight": 30
+      },
+      {
+        "item_id": "ca_PU_E_0251",
+        "weight": 12
+      },
+      {
+        "item_id": "ca_PU_E_0252",
+        "weight": 12
+      },
+      {
+        "item_id": "ca_PU_L_0253",
+        "weight": 4
+      },
+      {
+        "item_id": "ca_BO_C_0254",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_BO_C_0255",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_BO_C_0256",
+        "weight": 100
+      },
+      {
+        "item_id": "ca_BO_U_0257",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_BO_U_0258",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_BO_U_0259",
+        "weight": 60
+      },
+      {
+        "item_id": "ca_BO_R_0260",
+        "weight": 30
+      },
+      {
+        "item_id": "ca_BO_R_0261",
+        "weight": 30
+      },
+      {
+        "item_id": "ca_BO_E_0262",
+        "weight": 12
+      },
+      {
+        "item_id": "ca_BO_E_0263",
+        "weight": 12
+      },
+      {
+        "item_id": "ca_BO_L_0264",
+        "weight": 4
+      },
+      {
+        "item_id": "mo_BO_C_0265",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_BO_C_0266",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_BO_C_0267",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_BO_U_0268",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_BO_U_0269",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_BO_U_0270",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_BO_R_0271",
+        "weight": 30
+      },
+      {
+        "item_id": "mo_BO_R_0272",
+        "weight": 30
+      },
+      {
+        "item_id": "mo_BO_E_0273",
+        "weight": 12
+      },
+      {
+        "item_id": "mo_BO_E_0274",
+        "weight": 12
+      },
+      {
+        "item_id": "mo_BO_L_0275",
+        "weight": 4
+      },
+      {
+        "item_id": "mo_MA_C_0276",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_MA_C_0277",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_MA_C_0278",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_MA_U_0279",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_MA_U_0280",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_MA_U_0281",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_MA_R_0282",
+        "weight": 30
+      },
+      {
+        "item_id": "mo_MA_R_0283",
+        "weight": 30
+      },
+      {
+        "item_id": "mo_MA_E_0284",
+        "weight": 12
+      },
+      {
+        "item_id": "mo_MA_E_0285",
+        "weight": 12
+      },
+      {
+        "item_id": "mo_MA_L_0286",
+        "weight": 4
+      },
+      {
+        "item_id": "mo_SU_C_0287",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_SU_C_0288",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_SU_C_0289",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_SU_U_0290",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_SU_U_0291",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_SU_U_0292",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_SU_R_0293",
+        "weight": 30
+      },
+      {
+        "item_id": "mo_SU_R_0294",
+        "weight": 30
+      },
+      {
+        "item_id": "mo_SU_E_0295",
+        "weight": 12
+      },
+      {
+        "item_id": "mo_SU_E_0296",
+        "weight": 12
+      },
+      {
+        "item_id": "mo_SU_L_0297",
+        "weight": 4
+      },
+      {
+        "item_id": "mo_PU_C_0298",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_PU_C_0299",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_PU_C_0300",
+        "weight": 100
+      },
+      {
+        "item_id": "mo_PU_U_0301",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_PU_U_0302",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_PU_U_0303",
+        "weight": 60
+      },
+      {
+        "item_id": "mo_PU_R_0304",
+        "weight": 30
+      },
+      {
+        "item_id": "mo_PU_R_0305",
+        "weight": 30
+      },
+      {
+        "item_id": "mo_PU_E_0306",
+        "weight": 12
+      },
+      {
+        "item_id": "mo_PU_E_0307",
+        "weight": 12
+      },
+      {
+        "item_id": "mo_PU_L_0308",
+        "weight": 4
+      },
+      {
+        "item_id": "oc_HA_C_0309",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_HA_C_0310",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_HA_C_0311",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_HA_U_0312",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_HA_U_0313",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_HA_U_0314",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_HA_R_0315",
+        "weight": 30
+      },
+      {
+        "item_id": "oc_HA_R_0316",
+        "weight": 30
+      },
+      {
+        "item_id": "oc_HA_E_0317",
+        "weight": 12
+      },
+      {
+        "item_id": "oc_HA_E_0318",
+        "weight": 12
+      },
+      {
+        "item_id": "oc_HA_L_0319",
+        "weight": 4
+      },
+      {
+        "item_id": "oc_CO_C_0320",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_CO_C_0321",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_CO_C_0322",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_CO_U_0323",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_CO_U_0324",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_CO_U_0325",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_CO_R_0326",
+        "weight": 30
+      },
+      {
+        "item_id": "oc_CO_R_0327",
+        "weight": 30
+      },
+      {
+        "item_id": "oc_CO_E_0328",
+        "weight": 12
+      },
+      {
+        "item_id": "oc_CO_E_0329",
+        "weight": 12
+      },
+      {
+        "item_id": "oc_CO_L_0330",
+        "weight": 4
+      },
+      {
+        "item_id": "oc_ST_C_0331",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_ST_C_0332",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_ST_C_0333",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_ST_U_0334",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_ST_U_0335",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_ST_U_0336",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_ST_R_0337",
+        "weight": 30
+      },
+      {
+        "item_id": "oc_ST_R_0338",
+        "weight": 30
+      },
+      {
+        "item_id": "oc_ST_E_0339",
+        "weight": 12
+      },
+      {
+        "item_id": "oc_ST_E_0340",
+        "weight": 12
+      },
+      {
+        "item_id": "oc_ST_L_0341",
+        "weight": 4
+      },
+      {
+        "item_id": "oc_SU_C_0342",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_SU_C_0343",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_SU_C_0344",
+        "weight": 100
+      },
+      {
+        "item_id": "oc_SU_U_0345",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_SU_U_0346",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_SU_U_0347",
+        "weight": 60
+      },
+      {
+        "item_id": "oc_SU_R_0348",
+        "weight": 30
+      },
+      {
+        "item_id": "oc_SU_R_0349",
+        "weight": 30
+      },
+      {
+        "item_id": "oc_SU_E_0350",
+        "weight": 12
+      },
+      {
+        "item_id": "oc_SU_E_0351",
+        "weight": 12
+      },
+      {
+        "item_id": "oc_SU_L_0352",
+        "weight": 4
+      },
+      {
+        "item_id": "vo_TR_C_0353",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_TR_C_0354",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_TR_C_0355",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_TR_U_0356",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_TR_U_0357",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_TR_U_0358",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_TR_R_0359",
+        "weight": 30
+      },
+      {
+        "item_id": "vo_TR_R_0360",
+        "weight": 30
+      },
+      {
+        "item_id": "vo_TR_E_0361",
+        "weight": 12
+      },
+      {
+        "item_id": "vo_TR_E_0362",
+        "weight": 12
+      },
+      {
+        "item_id": "vo_TR_L_0363",
+        "weight": 4
+      },
+      {
+        "item_id": "vo_CO_C_0364",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_CO_C_0365",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_CO_C_0366",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_CO_U_0367",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_CO_U_0368",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_CO_U_0369",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_CO_R_0370",
+        "weight": 30
+      },
+      {
+        "item_id": "vo_CO_R_0371",
+        "weight": 30
+      },
+      {
+        "item_id": "vo_CO_E_0372",
+        "weight": 12
+      },
+      {
+        "item_id": "vo_CO_E_0373",
+        "weight": 12
+      },
+      {
+        "item_id": "vo_CO_L_0374",
+        "weight": 4
+      },
+      {
+        "item_id": "vo_PU_C_0375",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_PU_C_0376",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_PU_C_0377",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_PU_U_0378",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_PU_U_0379",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_PU_U_0380",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_PU_R_0381",
+        "weight": 30
+      },
+      {
+        "item_id": "vo_PU_R_0382",
+        "weight": 30
+      },
+      {
+        "item_id": "vo_PU_E_0383",
+        "weight": 12
+      },
+      {
+        "item_id": "vo_PU_E_0384",
+        "weight": 12
+      },
+      {
+        "item_id": "vo_PU_L_0385",
+        "weight": 4
+      },
+      {
+        "item_id": "vo_ST_C_0386",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_ST_C_0387",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_ST_C_0388",
+        "weight": 100
+      },
+      {
+        "item_id": "vo_ST_U_0389",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_ST_U_0390",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_ST_U_0391",
+        "weight": 60
+      },
+      {
+        "item_id": "vo_ST_R_0392",
+        "weight": 30
+      },
+      {
+        "item_id": "vo_ST_R_0393",
+        "weight": 30
+      },
+      {
+        "item_id": "vo_ST_E_0394",
+        "weight": 12
+      },
+      {
+        "item_id": "vo_ST_E_0395",
+        "weight": 12
+      },
+      {
+        "item_id": "vo_ST_L_0396",
+        "weight": 4
+      },
+      {
+        "item_id": "pl_BO_C_0397",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_BO_C_0398",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_BO_C_0399",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_BO_U_0400",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_BO_U_0401",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_BO_U_0402",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_BO_R_0403",
+        "weight": 30
+      },
+      {
+        "item_id": "pl_BO_R_0404",
+        "weight": 30
+      },
+      {
+        "item_id": "pl_BO_E_0405",
+        "weight": 12
+      },
+      {
+        "item_id": "pl_BO_E_0406",
+        "weight": 12
+      },
+      {
+        "item_id": "pl_BO_L_0407",
+        "weight": 4
+      },
+      {
+        "item_id": "pl_CO_C_0408",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_CO_C_0409",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_CO_C_0410",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_CO_U_0411",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_CO_U_0412",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_CO_U_0413",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_CO_R_0414",
+        "weight": 30
+      },
+      {
+        "item_id": "pl_CO_R_0415",
+        "weight": 30
+      },
+      {
+        "item_id": "pl_CO_E_0416",
+        "weight": 12
+      },
+      {
+        "item_id": "pl_CO_E_0417",
+        "weight": 12
+      },
+      {
+        "item_id": "pl_CO_L_0418",
+        "weight": 4
+      },
+      {
+        "item_id": "pl_PU_C_0419",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_PU_C_0420",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_PU_C_0421",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_PU_U_0422",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_PU_U_0423",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_PU_U_0424",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_PU_R_0425",
+        "weight": 30
+      },
+      {
+        "item_id": "pl_PU_R_0426",
+        "weight": 30
+      },
+      {
+        "item_id": "pl_PU_E_0427",
+        "weight": 12
+      },
+      {
+        "item_id": "pl_PU_E_0428",
+        "weight": 12
+      },
+      {
+        "item_id": "pl_PU_L_0429",
+        "weight": 4
+      },
+      {
+        "item_id": "pl_HA_C_0430",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_HA_C_0431",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_HA_C_0432",
+        "weight": 100
+      },
+      {
+        "item_id": "pl_HA_U_0433",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_HA_U_0434",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_HA_U_0435",
+        "weight": 60
+      },
+      {
+        "item_id": "pl_HA_R_0436",
+        "weight": 30
+      },
+      {
+        "item_id": "pl_HA_R_0437",
+        "weight": 30
+      },
+      {
+        "item_id": "pl_HA_E_0438",
+        "weight": 12
+      },
+      {
+        "item_id": "pl_HA_E_0439",
+        "weight": 12
+      },
+      {
+        "item_id": "pl_HA_L_0440",
+        "weight": 4
+      },
+      {
+        "item_id": "ci_CO_C_0441",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_CO_C_0442",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_CO_C_0443",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_CO_U_0444",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_CO_U_0445",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_CO_U_0446",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_CO_R_0447",
+        "weight": 30
+      },
+      {
+        "item_id": "ci_CO_R_0448",
+        "weight": 30
+      },
+      {
+        "item_id": "ci_CO_E_0449",
+        "weight": 12
+      },
+      {
+        "item_id": "ci_CO_E_0450",
+        "weight": 12
+      },
+      {
+        "item_id": "ci_CO_L_0451",
+        "weight": 4
+      },
+      {
+        "item_id": "ci_MA_C_0452",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_MA_C_0453",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_MA_C_0454",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_MA_U_0455",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_MA_U_0456",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_MA_U_0457",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_MA_R_0458",
+        "weight": 30
+      },
+      {
+        "item_id": "ci_MA_R_0459",
+        "weight": 30
+      },
+      {
+        "item_id": "ci_MA_E_0460",
+        "weight": 12
+      },
+      {
+        "item_id": "ci_MA_E_0461",
+        "weight": 12
+      },
+      {
+        "item_id": "ci_MA_L_0462",
+        "weight": 4
+      },
+      {
+        "item_id": "ci_BO_C_0463",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_BO_C_0464",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_BO_C_0465",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_BO_U_0466",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_BO_U_0467",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_BO_U_0468",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_BO_R_0469",
+        "weight": 30
+      },
+      {
+        "item_id": "ci_BO_R_0470",
+        "weight": 30
+      },
+      {
+        "item_id": "ci_BO_E_0471",
+        "weight": 12
+      },
+      {
+        "item_id": "ci_BO_E_0472",
+        "weight": 12
+      },
+      {
+        "item_id": "ci_BO_L_0473",
+        "weight": 4
+      },
+      {
+        "item_id": "ci_ST_C_0474",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_ST_C_0475",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_ST_C_0476",
+        "weight": 100
+      },
+      {
+        "item_id": "ci_ST_U_0477",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_ST_U_0478",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_ST_U_0479",
+        "weight": 60
+      },
+      {
+        "item_id": "ci_ST_R_0480",
+        "weight": 30
+      },
+      {
+        "item_id": "ci_ST_R_0481",
+        "weight": 30
+      },
+      {
+        "item_id": "ci_ST_E_0482",
+        "weight": 12
+      },
+      {
+        "item_id": "ci_ST_E_0483",
+        "weight": 12
+      },
+      {
+        "item_id": "ci_ST_L_0484",
+        "weight": 4
+      },
+      {
+        "item_id": "sk_SU_C_0485",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_SU_C_0486",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_SU_C_0487",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_SU_U_0488",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_SU_U_0489",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_SU_U_0490",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_SU_R_0491",
+        "weight": 30
+      },
+      {
+        "item_id": "sk_SU_R_0492",
+        "weight": 30
+      },
+      {
+        "item_id": "sk_SU_E_0493",
+        "weight": 12
+      },
+      {
+        "item_id": "sk_SU_E_0494",
+        "weight": 12
+      },
+      {
+        "item_id": "sk_SU_L_0495",
+        "weight": 4
+      },
+      {
+        "item_id": "sk_BO_C_0496",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_BO_C_0497",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_BO_C_0498",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_BO_U_0499",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_BO_U_0500",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_BO_U_0501",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_BO_R_0502",
+        "weight": 30
+      },
+      {
+        "item_id": "sk_BO_R_0503",
+        "weight": 30
+      },
+      {
+        "item_id": "sk_BO_E_0504",
+        "weight": 12
+      },
+      {
+        "item_id": "sk_BO_E_0505",
+        "weight": 12
+      },
+      {
+        "item_id": "sk_BO_L_0506",
+        "weight": 4
+      },
+      {
+        "item_id": "sk_CO_C_0507",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_CO_C_0508",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_CO_C_0509",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_CO_U_0510",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_CO_U_0511",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_CO_U_0512",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_CO_R_0513",
+        "weight": 30
+      },
+      {
+        "item_id": "sk_CO_R_0514",
+        "weight": 30
+      },
+      {
+        "item_id": "sk_CO_E_0515",
+        "weight": 12
+      },
+      {
+        "item_id": "sk_CO_E_0516",
+        "weight": 12
+      },
+      {
+        "item_id": "sk_CO_L_0517",
+        "weight": 4
+      },
+      {
+        "item_id": "sk_TR_C_0518",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_TR_C_0519",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_TR_C_0520",
+        "weight": 100
+      },
+      {
+        "item_id": "sk_TR_U_0521",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_TR_U_0522",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_TR_U_0523",
+        "weight": 60
+      },
+      {
+        "item_id": "sk_TR_R_0524",
+        "weight": 30
+      },
+      {
+        "item_id": "sk_TR_R_0525",
+        "weight": 30
+      },
+      {
+        "item_id": "sk_TR_E_0526",
+        "weight": 12
+      },
+      {
+        "item_id": "sk_TR_E_0527",
+        "weight": 12
+      },
+      {
+        "item_id": "sk_TR_L_0528",
+        "weight": 4
+      },
+      {
+        "item_id": "boss_dragon_C_0529",
+        "weight": 100
+      },
+      {
+        "item_id": "boss_dragon_U_0530",
+        "weight": 60
+      },
+      {
+        "item_id": "boss_dragon_R_0531",
+        "weight": 30
+      },
+      {
+        "item_id": "boss_dragon_E_0532",
+        "weight": 12
+      },
+      {
+        "item_id": "boss_dragon_L_0533",
+        "weight": 4
+      },
+      {
+        "item_id": "boss_undead_C_0534",
+        "weight": 100
+      },
+      {
+        "item_id": "boss_undead_U_0535",
+        "weight": 60
+      },
+      {
+        "item_id": "boss_undead_R_0536",
+        "weight": 30
+      },
+      {
+        "item_id": "boss_undead_E_0537",
+        "weight": 12
+      },
+      {
+        "item_id": "boss_undead_L_0538",
+        "weight": 4
+      },
+      {
+        "item_id": "boss_construct_C_0539",
+        "weight": 100
+      },
+      {
+        "item_id": "boss_construct_U_0540",
+        "weight": 60
+      },
+      {
+        "item_id": "boss_construct_R_0541",
+        "weight": 30
+      },
+      {
+        "item_id": "boss_construct_E_0542",
+        "weight": 12
+      },
+      {
+        "item_id": "boss_construct_L_0543",
+        "weight": 4
+      },
+      {
+        "item_id": "boss_beast_C_0544",
+        "weight": 100
+      },
+      {
+        "item_id": "boss_beast_U_0545",
+        "weight": 60
+      },
+      {
+        "item_id": "boss_beast_R_0546",
+        "weight": 30
+      },
+      {
+        "item_id": "boss_beast_E_0547",
+        "weight": 12
+      },
+      {
+        "item_id": "boss_beast_L_0548",
+        "weight": 4
+      },
+      {
+        "item_id": "boss_demon_C_0549",
+        "weight": 100
+      },
+      {
+        "item_id": "boss_demon_U_0550",
+        "weight": 60
+      },
+      {
+        "item_id": "boss_demon_R_0551",
+        "weight": 30
+      },
+      {
+        "item_id": "boss_demon_E_0552",
+        "weight": 12
+      },
+      {
+        "item_id": "boss_demon_L_0553",
+        "weight": 4
+      },
+      {
+        "item_id": "boss_elemental_C_0554",
+        "weight": 100
+      },
+      {
+        "item_id": "boss_elemental_U_0555",
+        "weight": 60
+      },
+      {
+        "item_id": "boss_elemental_R_0556",
+        "weight": 30
+      },
+      {
+        "item_id": "boss_elemental_E_0557",
+        "weight": 12
+      },
+      {
+        "item_id": "boss_elemental_L_0558",
+        "weight": 4
+      },
+      {
+        "item_id": "boss_giant_C_0559",
+        "weight": 100
+      },
+      {
+        "item_id": "boss_giant_U_0560",
+        "weight": 60
+      },
+      {
+        "item_id": "boss_giant_R_0561",
+        "weight": 30
+      },
+      {
+        "item_id": "boss_giant_E_0562",
+        "weight": 12
+      },
+      {
+        "item_id": "boss_giant_L_0563",
+        "weight": 4
+      },
+      {
+        "item_id": "boss_aberration_C_0564",
+        "weight": 100
+      },
+      {
+        "item_id": "boss_aberration_U_0565",
+        "weight": 60
+      },
+      {
+        "item_id": "boss_aberration_R_0566",
+        "weight": 30
+      },
+      {
+        "item_id": "boss_aberration_E_0567",
+        "weight": 12
+      },
+      {
+        "item_id": "boss_aberration_L_0568",
+        "weight": 4
+      }
+    ]
+  }
+}

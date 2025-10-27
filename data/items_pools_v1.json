@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2025-10-26T19:38:56.544547Z",
+  "note": "Optional loot pools used when a room has no loot_table. Define per-environment weighted item lists; '*' acts as global fallback.",
+  "pools": {
+    "glacial_cavern": [
+      {
+        "item_id": "warm_grip_resin",
+        "weight": 4
+      },
+      {
+        "item_id": "frost_ward_cloak",
+        "weight": 2
+      },
+      {
+        "item_id": "glacier_heart",
+        "weight": 1
+      }
+    ],
+    "infernal_forge": [
+      {
+        "item_id": "titan_band",
+        "weight": 2
+      },
+      {
+        "item_id": "spiked_boots",
+        "weight": 3
+      }
+    ],
+    "sky_bridge": [
+      {
+        "item_id": "spiked_boots",
+        "weight": 4
+      },
+      {
+        "item_id": "echoing_charm",
+        "weight": 3
+      }
+    ],
+    "buried_catacombs": [
+      {
+        "item_id": "echoing_charm",
+        "weight": 4
+      },
+      {
+        "item_id": "titan_band",
+        "weight": 2
+      }
+    ],
+    "*": [
+      {
+        "item_id": "warm_grip_resin",
+        "weight": 3
+      },
+      {
+        "item_id": "spiked_boots",
+        "weight": 3
+      },
+      {
+        "item_id": "echoing_charm",
+        "weight": 3
+      }
+    ]
+  }
+}

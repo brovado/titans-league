@@ -1,0 +1,84 @@
+{
+  "version": "2.0",
+  "description": "Items with rarity tiers and conditional bonuses by environment, room tag, or boss-family.",
+  "item": {
+    "item_id": "string (unique)",
+    "kind": "string (e.g., trinket, charm, weapon-mod, totem)",
+    "rarity": "Common|Uncommon|Rare|Epic|Legendary",
+    "display": {
+      "name": "string",
+      "flavor": "string"
+    },
+    "applies": {
+      "env_tags": [
+        "swamp",
+        "ice",
+        "desert",
+        "forest",
+        "ruin",
+        "cavern",
+        "mountain",
+        "ocean",
+        "volcanic",
+        "plains",
+        "city",
+        "sky"
+      ],
+      "room_tags": [
+        "TRAP",
+        "PUZZLE",
+        "STEALTH",
+        "MAGIC",
+        "HAZARD",
+        "SURVIVAL",
+        "COMBAT",
+        "BOSS"
+      ],
+      "boss_families": [
+        "dragon",
+        "undead",
+        "construct",
+        "beast",
+        "demon",
+        "elemental",
+        "giant",
+        "aberration"
+      ]
+    },
+    "modifiers": {
+      "base": {
+        "flat": "number",
+        "combat": "number",
+        "cunning": "number",
+        "survival": "number",
+        "magic": "number",
+        "skill": "number",
+        "resolve": "number",
+        "agility": "number",
+        "technique": "number",
+        "spirit": "number"
+      },
+      "conditional": [
+        {
+          "when": {
+            "env_tags": [],
+            "room_tags": [],
+            "boss_families": []
+          },
+          "bonus": {
+            "flat": "number",
+            "combat": "number",
+            "cunning": "number",
+            "survival": "number",
+            "magic": "number",
+            "skill": "number",
+            "resolve": "number",
+            "agility": "number",
+            "technique": "number",
+            "spirit": "number"
+          }
+        }
+      ]
+    }
+  }
+}

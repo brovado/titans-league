@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Titans League Fantasy Manager — v7.5 (Items v2 integrated)</title>
+<style>
+:root {
+  --bg:#0b0c10; --card:#14161b; --text:#eaf0f6; --muted:#9aa7b1; --accent:#66fcf1;
+  --ok:#1f8b4c; --warn:#a58b00; --err:#b74d4d; --chip:#222937; --chipText:#cfe7ff;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family: ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif; }
+header { position:sticky; top:0; z-index:20; background:#0d1117cc; backdrop-filter: blur(6px);
+  border-bottom:1px solid #222; padding:10px 16px; display:flex; align-items:center; gap:12px; }
+h1 { margin:0; font-size:18px; }
+.small { color:var(--muted); font-size:12px; }
+
+main { padding:12px; display:grid; grid-template-columns: 360px 1fr; gap:12px; }
+aside, section { background:var(--card); border:1px solid #222; border-radius:14px; padding:12px; }
+
+.progress { height:10px; background:#0a0f15; border:1px solid #233040; border-radius:10px; overflow:hidden; }
+.progress > div { height:100%; width:0%; background:linear-gradient(90deg,#1f6feb,#2ea043); transition: width .35s; }
+
+button { background:#0d1117; border:1px solid #333; color:#eaf0f6; padding:8px 12px; border-radius:10px; cursor:pointer; }
+button[disabled] { opacity:.6; cursor:not-allowed; }
+button:hover { border-color:#555; }
+select, input[type=text], input[type=number], input[type=file] { width:100%; background:#0d1117; border:1px solid #333; color:#eaf0f6; padding:6px 8px; border-radius:10px; }
+hr { border:none; border-top:1px solid #222; margin:10px 0; }
+
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:10px; }
+.card { border:1px solid #263041; background:linear-gradient(180deg,#0f141d 0%, #0b0f16 100%); border-radius:14px; padding:12px; }
+.table { width:100%; border-collapse: collapse; }
+.table th, .table td { border-bottom:1px solid #222; padding:6px 8px; text-align:left; }
+.table thead th { background:#0f131a; position: sticky; top:0; }
+.badge { border:1px solid #333; border-radius:8px; padding:2px 6px; font-size:11px; }
+.chips { display:flex; gap:6px; flex-wrap:wrap; }
+.chip { background:var(--chip); color:var(--chipText); border:1px solid #2f3a50; padding:2px 8px; border-radius:999px; font-size:11px; }
+.kbd { background:#0b1020; border:1px solid #222; border-radius:6px; padding:2px 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.log { background:#0b1020; border:1px solid #222; border-radius:12px; padding:8px; height:300px; overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+.flex { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.right { margin-left:auto; }
+.muted { color: var(--muted); }
+.subtitle { color: var(--muted); margin-top: -2px; }
+.tag { display:inline-block; font-size:11px; padding:2px 6px; border-radius:999px; border:1px solid #2f3a50; margin-right:6px; }
+.rung { display:inline-block; width:16px; height:8px; border:1px solid #2f3a50; margin-right:3px; border-radius:2px; background:#0b1020; }
+.rung.done { background:#1f8b4c; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Titans League Fantasy Manager — v7.5</h1>
+  <div class="small">Build: 2025-10-27T04:12:59.114301Z</div>
+  <div class="right" style="min-width:280px">
+    <div class="progress" aria-label="Season Progress"><div id="progressBar"></div></div>
+    <div class="small" id="progressLabel">0%</div>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <h3>Season</h3>
+    <div class="small" id="seasonInfo">Welcome</div>
+    <hr/>
+    <h3>Manager</h3>
+    <label class="small">Name</label>
+    <input id="mgrName" type="text" value="Player"/>
+    <label class="small" style="margin-top:6px;display:block;">Guaranteed Drops</label>
+    <select id="guaranteed"><option value="on">On</option><option value="off">Off</option></select>
+    <label class="small" style="margin-top:6px;display:block;">Equip Limit</label>
+    <input id="equipLimit" type="number" min="1" max="2" value="1"/>
+    <hr/>
+    <h3>Saves</h3>
+    <div class="flex"><button id="btnSave">Export Save</button><button id="btnQuickSave">Quick Save</button></div>
+    <label class="small" style="margin-top:6px;display:block;">Load Save File</label>
+    <input id="fileLoad" type="file" accept=".json"/>
+    <div class="small" id="quickSavesInfo" style="margin-top:6px"></div>
+    <hr/>
+    <h3>Armory</h3>
+    <div id="armory" class="chips small"></div>
+    <hr/>
+    <h3>Unlocked Rooms</h3>
+    <div id="unlocked" class="small"></div>
+  </aside>
+
+  <section>
+    <div id="screen"></div>
+  </section>
+</main>
+
+<script>
+// ------------------ Data files ------------------
+const FILES = [
+  "data/player_personas_v2.json",
+  "data/team_traits_v2.json",
+  "data/team_roster_v1.json",
+  "data/environments_v3.json",
+  "data/items_v2.json",
+  "data/items_pools_v2.json",
+  "data/scoring_v2.json"
+];
+const DB = {};
+async function loadFiles(){ 
+  for(const f of FILES){ 
+    const r = await fetch(f+"?t="+Date.now());
+    if(!r.ok){ console.error("Failed to load", f, r.status); throw new Error("Missing data "+f); }
+    DB[f] = await r.json(); 
+  }
+  console.log("Data loaded:", FILES);
+}
+
+// ------------------ Helpers ------------------
+const $ = id=>document.getElementById(id);
+const envs = ()=> (DB["data/environments_v3.json"]||{}).environments||[];
+const envById = id => envs().find(e=>e.env_id===id);
+const allPlayers = ()=> (DB["data/player_personas_v2.json"]||{}).players||[];
+const allTeams = ()=> ((DB["data/team_traits_v2.json"]||{}).teams||[]);
+const minorTeams = ()=> allTeams().filter(t=>t.league==='MINOR');
+const majorTeams = ()=> allTeams().filter(t=>t.league==='MAJOR');
+const playersByTeamId = id => allPlayers().filter(p=>p.team_id===id);
+function safeNum(v, d=0){ return (typeof v==='number' && !isNaN(v))? v : d; }
+function tagify(arr){ return (arr||[]).map(t=> '<span class="tag">'+t+'</span>').join(''); }
+function diffScore(r){ const d=safeNum(r?.mechanics_profile?.difficulty,1); const tags=(r?.mechanics_profile?.tags||[]).length; return d+tags*0.1; }
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function clamp(x,a,b){ return Math.max(a, Math.min(b, x)); }
+function rng(n){ return Math.floor(Math.random()*n); }
+
+// ---------- Items v2 helpers ----------
+const RARITY_COLORS = { Common:'#7a8897', Uncommon:'#5fa77a', Rare:'#5f7fa7', Epic:'#8f5fa7', Legendary:'#d19a3b' };
+
+function itemsCatalog(){ return (DB["data/items_v2.json"]||{}).items||[]; }
+function itemsIndex(){
+  const idx=new Map();
+  for(const it of itemsCatalog()) idx.set(it.item_id,it);
+  return idx;
+}
+function rarityForDifficulty(diff){
+  if(diff>=5) return ["Legendary","Epic","Rare"];
+  if(diff>=4) return ["Epic","Rare","Uncommon"];
+  if(diff>=3) return ["Rare","Uncommon","Common"];
+  if(diff>=2) return ["Uncommon","Common"];
+  return ["Common"];
+}
+function getRoomContext(env_id, room){
+  const env = envById(env_id);
+  const env_tag = (env && env.env_id) ? env.env_id : env_id;
+  const tags = ((room && room.mechanics_profile && room.mechanics_profile.tags) ? room.mechanics_profile.tags : []).map(t=> String(t).toUpperCase());
+  const boss_family = room && room.boss_family ? room.boss_family : null;
+  return { env_tag, room_tags: tags, boss_family };
+}
+function matchConditional(cond, ctx){
+  const envOK = !(cond && cond.when && cond.when.env_tags && cond.when.env_tags.length) || cond.when.env_tags.includes(ctx.env_tag);
+  const roomOK = !(cond && cond.when && cond.when.room_tags && cond.when.room_tags.length) || cond.when.room_tags.some(t=> ctx.room_tags.includes(String(t).toUpperCase()));
+  const bossOK = !(cond && cond.when && cond.when.boss_families && cond.when.boss_families.length) || (ctx.boss_family && cond.when.boss_families.includes(ctx.boss_family));
+  return envOK && roomOK && bossOK;
+}
+function mergeMods(a,b){ const out={...a}; for(const k in b){ out[k]=(out[k]||0)+ (b[k]||0); } return out; }
+function effectiveItemBonus(it, ctx){
+  let sum = {...(it && it.modifiers && it.modifiers.base ? it.modifiers.base : {})};
+  const list = (it && it.modifiers && it.modifiers.conditional) ? it.modifiers.conditional : [];
+  for(const cond of list){
+    if(matchConditional(cond, ctx)) sum = mergeMods(sum, cond.bonus||{});
+  }
+  return sum;
+}
+function itemBadgeHTML(it){
+  const name = (it && it.display && it.display.name) ? it.display.name : (it && it.name ? it.name : (it ? it.item_id : ''));
+  const rar = (it && it.rarity) ? it.rarity : 'Common';
+  const color = RARITY_COLORS[rar] || '#7a8897';
+  const envs = (it && it.applies && it.applies.env_tags) ? it.applies.env_tags : [];
+  const rooms = (it && it.applies && it.applies.room_tags) ? it.applies.room_tags : [];
+  const bosses = (it && it.applies && it.applies.boss_families) ? it.applies.boss_families.map(x=>'boss:'+x) : [];
+  const scope = envs.concat(rooms).concat(bosses).join(', ');
+  const flav = (it && it.display && it.display.flavor) ? it.display.flavor : '';
+  const title = name+"\n"+rar+"\n"+flav+"\nApplies: "+scope;
+  return '<span class="chip" title="'+title+'" style="border-color:'+color+';color:'+color+'">'+name+' <span class="small" style="opacity:.8">('+rar+')</span></span>';
+}
+
+// ------------------ State ------------------
+const FLOW = { PRE_DAYS:15, WEEKS:11 };
+const STATE = {
+  build:"2025-10-27T04:12:59.114301Z",
+  season:1, phase:"start",
+  player_team_id:null, roster:[],
+  armory:{"spiked_boots":2,"warm_grip_resin":2},
+  guaranteed:true, equip_limit:1,
+  preseason_history:[], // {day, env_id, room_id, success, loot?}
+  unlocked:[], // {env_id, room_id, title, score}
+  defense_plan:["","","","",""], // five "env|room" values
+  equip:{}, // name->item_id
+  fixturesMin:[], fixturesMaj:[], // weeks: [ [home,away], ... ]
+  tableMin:{}, tableMaj:{},
+  week_results:{},
+  free_agents:[],
+  ratings:{}
+};
+
+// ------------------ Saves ------------------
+function exportSave(){
+  const data = JSON.stringify(STATE, null, 2);
+  const blob = new Blob([data], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `titan_save_S${STATE.season}_${Date.now()}.json`; a.click();
+  URL.revokeObjectURL(url);
+}
+function quickSave(){ localStorage.setItem("titan_save_quick", JSON.stringify(STATE)); $('quickSavesInfo').textContent = "Quick-saved."; }
+function tryLoadFromFile(file){
+  const reader = new FileReader();
+  reader.onload = () => { try{ Object.assign(STATE, JSON.parse(reader.result)); renderArmory(); renderUnlocked(); screenStart(); }catch(e){ alert("Invalid save"); } };
+  reader.readAsText(file);
+}
+function tryLoadQuick(){ try { const raw=localStorage.getItem("titan_save_quick"); return raw? JSON.parse(raw):null; } catch(e){ return null; }}
+
+// ------------------ Tables ------------------
+function initTables(){
+  STATE.tableMin={}; STATE.tableMaj={};
+  for(const t of minorTeams()){ STATE.tableMin[t.team_id]={team_id:t.team_id, name:t.name, W:0,L:0,PF:0,PA:0}; }
+  for(const t of majorTeams()){ STATE.tableMaj[t.team_id]={team_id:t.team_id, name:t.name, W:0,L:0,PF:0,PA:0}; }
+}
+function recordResult(table, teamId,pf,pa){ const r=table[teamId]; r.PF+=pf; r.PA+=pa; if(pf>pa) r.W++; else r.L++; }
+function standingsHTML(table){
+  const rows=Object.values(table).sort((a,b)=> b.W-a.W || (b.PF-b.PA)-(a.PF-a.PA));
+  return '<table class="table"><thead><tr><th>Team</th><th>W</th><th>L</th><th>PF</th><th>PA</th><th>Diff</th></tr></thead>' +
+  '<tbody>' + rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.W+'</td><td>'+r.L+'</td><td>'+r.PF+'</td><td>'+r.PA+'</td><td>'+(r.PF-r.PA)+'</td></tr>').join('') + '</tbody></table>';
+}
+
+// ------------------ Fixtures ------------------
+function roundRobin(teamIds){
+  const n = teamIds.length;
+  if(n%2!==0) throw new Error("Teams must be even for fixtures");
+  const a = teamIds.slice();
+  const weeks=[];
+  for(let w=0; w<n-1; w++){
+    const pairs=[];
+    for(let i=0;i<n/2;i++){ const home=a[i], away=a[n-1-i]; if(home && away) pairs.push([home,away]); }
+    weeks.push(pairs);
+    const fixed=a[0];
+    const rest=a.slice(1);
+    rest.unshift(rest.pop());
+    a.splice(0, a.length, fixed, ...rest);
+  }
+  return weeks;
+}
+function buildFixtures(){
+  const minIds = minorTeams().map(t=>t.team_id);
+  const majIds = majorTeams().map(t=>t.team_id);
+  STATE.fixturesMin = roundRobin(minIds);
+  STATE.fixturesMaj = roundRobin(majIds);
+}
+
+// ------------------ Sidebar ------------------
+function updateProgressLabel(text){ $('progressLabel').textContent = text; }
+function setSeasonInfo(){ $('seasonInfo').textContent = 'Season '+STATE.season+' • '+STATE.phase.toUpperCase(); }
+function renderArmory(){
+  const idx=itemsIndex(); const chips=[];
+  for(const [id,qty] of Object.entries(STATE.armory)){
+    const it=idx.get(id);
+    if(it){ chips.push(itemBadgeHTML(it)+' × '+qty); }
+    else{ chips.push('<span class="chip">'+id+' × '+qty+'</span>'); }
+  }
+  $('armory').innerHTML=chips.join(' ')||'<span class="muted">Empty</span>';
+}
+function renderUnlocked(){
+  const grouped = STATE.unlocked.reduce((m,u)=>{ (m[u.env_id]=m[u.env_id]||[]).push(u); return m; },{});
+  const html = Object.entries(grouped).map(([env_id,arr])=>{
+    const env = envById(env_id); const rooms=(env&&env.rooms?env.rooms:[]).slice().sort((a,b)=> diffScore(a)-diffScore(b));
+    const done = new Set(arr.map(u=>u.room_id));
+    const rungs = rooms.map(r=> '<span class="rung '+(done.has(r.room_id)?'done':'')+'" title="'+(r.title||r.room_id)+'"></span>').join('');
+    return '<div class="small"><b>'+(env?env.title:env_id)+'</b><div class="chips" style="margin:4px 0 6px">'+
+      arr.sort((a,b)=>a.score-b.score).map(u=> '<span class="chip">'+(u.title||u.room_id)+'</span>').join(' ')+
+      '</div><div class="small muted">Progress: '+rungs+'</div></div>';
+  }).join('');
+  $('unlocked').innerHTML = html || '<span class="muted">None yet — unlock rooms during Preseason.</span>';
+}
+function addUnlocked(env_id, room){
+  const exists = STATE.unlocked.find(u=>u.env_id===env_id && u.room_id===room.room_id);
+  if(!exists){ STATE.unlocked.push({env_id, room_id:room.room_id, title:room.title||room.room_id, score:diffScore(room)}); renderUnlocked(); }
+}
+
+// ------------------ Start Hub ------------------
+function howToPlayHTML(){
+  return '<div class="card"><h3>How to Play</h3>'+
+  '<ol class="small">'+
+    '<li>Pick a <b>Minor League</b> team to manage.</li>'+
+    '<li><b>Preseason (15 days):</b> one room/day; ladder unlock; 1 loot per success.</li>'+
+    '<li>Set a <b>Defense</b> of 5 unlocked rooms (mix environments) and <b>equip items</b>.</li>'+
+    '<li><b>Fixtures:</b> real pairwise schedule for Minors & Majors runs weekly.</li>'+
+    '<li><b>Engine:</b> stats vs. room challenge with item/trait/flaw hooks; boss room has combat-focused mechanics.</li>'+
+    '<li>Playoffs: Top 2 Minor promote; Bottom 2 Major relegate. Offseason growth/retirements + FA draft.</li>'+
+  '</ol></div>';
+}
+function screenStart(){
+  STATE.phase = "start"; setSeasonInfo(); updateProgressLabel("0%");
+  const qs = tryLoadQuick();
+  const quickBtn = qs ? '<button id="btnQuickLoad">Load Quick Save</button>' : '';
+  $('screen').innerHTML = '<h2>Welcome Manager</h2>'+
+    howToPlayHTML()+
+    '<div class="card"><h3>New Season</h3><p class="small muted">Start a fresh run as a Minor League manager.</p><button id="btnNew">Start New Season</button></div>'+
+    '<div class="card"><h3>Load Save</h3><p class="small muted">Use the sidebar file chooser to import a <span class="kbd">.json</span> save.</p>'+quickBtn+'</div>';
+  $('btnNew').onclick = ()=> startNewSeason();
+  if(qs){ $('btnQuickLoad').onclick = ()=>{ Object.assign(STATE, qs); renderArmory(); renderUnlocked(); screenStart(); }; }
+}
+
+// ------------------ Engine (ratings -> engine stats) ------------------
+const STAT_KEYS = ["combat","cunning","survival","magic","skill","resolve","agility","technique","spirit"];
+function playerStatBlock(p){
+  const r = (p && p.ratings) ? p.ratings : {};
+  const S = (k)=> (typeof r[k] === 'number' ? Math.round(r[k] * 100) : 50);
+  const out = {
+    combat:    S('combat'),
+    cunning:   Math.round(S('puzzle') * 0.6 + S('tactics') * 0.4),
+    survival:  S('endurance'),
+    magic:     Math.round(S('focus') * 0.6 + S('charisma') * 0.4),
+    skill:     S('tactics'),
+    resolve:   Math.round(S('clutch') * 0.5 + S('endurance') * 0.3 + S('focus') * 0.2),
+    agility:   Math.round(S('tactics') * 0.5 + S('endurance') * 0.5),
+    technique: Math.round(S('puzzle') * 0.4 + S('focus') * 0.6),
+    spirit:    S('charisma')
+  };
+  return out;
+}
+function teamPower(roster){
+  const players = allPlayers().filter(pp=> roster.includes(pp.name));
+  if(!players.length) return {avg:50, byStat:Object.fromEntries(STAT_KEYS.map(k=>[k,50]))};
+  const sums = Object.fromEntries(STAT_KEYS.map(k=>[k,0]));
+  for(const p of players){ const sb=playerStatBlock(p); for(const k of STAT_KEYS) sums[k]+=sb[k]; }
+  const byStat = Object.fromEntries(STAT_KEYS.map(k=>[k, sums[k]/players.length]));
+  const avg = Object.values(byStat).reduce((a,b)=>a+b,0)/STAT_KEYS.length;
+  return {avg, byStat};
+}
+function traitFlawAdjustments(roster){
+  const players = allPlayers().filter(pp=> roster.includes(pp.name));
+  let luck=0;
+  for(const p of players){
+    const txt = JSON.stringify(p).toLowerCase();
+    if(txt.includes("overconfident")) luck-=2;
+    if(txt.includes("nervous") || txt.includes("stage fright")) luck-=2;
+    if(txt.includes("leader") || txt.includes("captain")) luck+=2;
+    if(txt.includes("clutch")) luck+=3;
+  }
+  return {luck};
+}
+function roomDemand(room){
+  const mp = room && room.mechanics_profile ? room.mechanics_profile : {};
+  const tags = (mp.tags||[]).map(t=> String(t).toLowerCase());
+  const difficulty = safeNum(mp.difficulty, 2);
+  const weights = Object.fromEntries(STAT_KEYS.map(k=>[k,0]));
+  if(tags.some(t=> t.includes("combat") || t.includes("boss"))) weights.combat+=2;
+  if(tags.some(t=> t.includes("trap"))) weights.cunning+=1, weights.agility+=1;
+  if(tags.some(t=> t.includes("puzzle"))) weights.cunning+=2, weights.technique+=1;
+  if(tags.some(t=> t.includes("stealth"))) weights.agility+=2, weights.cunning+=1;
+  if(tags.some(t=> t.includes("magic"))) weights.magic+=2, weights.spirit+=1;
+  if(tags.some(t=> t.includes("survival"))) weights.survival+=2, weights.resolve+=1;
+  if(tags.some(t=> t.includes("hazard") || t.includes("environmental"))) weights.survival+=1, weights.resolve+=1;
+  if(tags.some(t=> t.includes("boss"))) weights.resolve+=1, weights.skill+=1;
+  if(Object.values(weights).every(v=>v===0)) weights.skill=1;
+  const baseTarget = 50 + (difficulty*6);
+  return {tags, difficulty, weights, baseTarget};
+}
+function itemBonuses(equipMap, ctx){
+  const idx=itemsIndex();
+  let flat=0; const byStat=Object.fromEntries(STAT_KEYS.map(k=>[k,0]));
+  for(const id of Object.values(equipMap||{})){
+    const it = idx.get(id); if(!it) continue;
+    const eff = effectiveItemBonus(it, ctx||{env_tag:'', room_tags:[], boss_family:null});
+    flat += safeNum(eff.flat,0);
+    for(const k of STAT_KEYS){ byStat[k]+= safeNum(eff[k],0); }
+  }
+  return {flat, byStat};
+}
+function chanceToBeat(room, roster, equipMap, env_id){
+  const team = teamPower(roster);
+  const demand = roomDemand(room);
+  const ctx = getRoomContext(env_id || 'unknown', room);
+  const items = itemBonuses(equipMap, ctx);
+  const traits = traitFlawAdjustments(roster);
+  let score = 0; let totalW=0;
+  for(const k of STAT_KEYS){ const w=demand.weights[k]; if(!w) continue; score += (team.byStat[k] + items.byStat[k]) * w; totalW+=w; }
+  if(totalW===0){ score = team.avg; totalW=1; }
+  score = score/totalW + items.flat;
+  let delta = score - demand.baseTarget;
+  let chance = clamp(50 + delta*0.9 + traits.luck, 5, 95);
+  return {chance, breakdown:{team, demand, items, traits, score, target:demand.baseTarget}};
+}
+function roomScoreDelta(success, boss=false){
+  if(boss) return success? (18 + rng(8)) : (rng(2)?8:0);
+  return success? (10 + rng(8)) : (rng(2)?5:0);
+}
+
+// ------------------ Picks & Drops ------------------
+function pickDrop(env_id, room){
+  const items = itemsCatalog();
+  const idx = new Map(items.map(x=>[x.item_id,x]));
+  const pools = (DB["data/items_pools_v2.json"]||{}).pools||{};
+  const wildcard = pools["*"] || [];
+  const diff = safeNum(room && room.mechanics_profile ? room.mechanics_profile.difficulty : 2, 2);
+  const desiredRarities = new Set(rarityForDifficulty(diff));
+  const ctx = getRoomContext(env_id, room);
+
+  let candidates = items.filter(it=> desiredRarities.has(it.rarity));
+  candidates = candidates.filter(it=> {
+    const envOK = !(it.applies && it.applies.env_tags && it.applies.env_tags.length) || it.applies.env_tags.includes(ctx.env_tag);
+    const roomOK = !(it.applies && it.applies.room_tags && it.applies.room_tags.length) || it.applies.room_tags.some(t=> ctx.room_tags.includes(String(t).toUpperCase()));
+    const bossOK = !(it.applies && it.applies.boss_families && it.applies.boss_families.length) || (ctx.boss_family && it.applies.boss_families.includes(ctx.boss_family));
+    return envOK && roomOK && bossOK;
+  });
+
+  function weightedPick(arr){
+    if(!arr.length) return null;
+    const rw = {"Common":1,"Uncommon":1.2,"Rare":1.5,"Epic":1.8,"Legendary":2.2};
+    const total = arr.reduce((s,it)=> s + (rw[it.rarity]||1), 0);
+    let r = Math.random()*total;
+    for(const it of arr){ r -= (rw[it.rarity]||1); if(r<=0) return it.item_id; }
+    return arr[arr.length-1].item_id;
+  }
+
+  let pickId = weightedPick(candidates);
+  if(!pickId){
+    const filtered = wildcard.map(x=> idx.get(x.item_id)).filter(it=> it && desiredRarities.has(it.rarity));
+    pickId = weightedPick(filtered);
+  }
+  if(!pickId && wildcard.length) pickId = wildcard[Math.floor(Math.random()*wildcard.length)].item_id;
+  return pickId || null;
+}
+function addItem(id,qty=1){ STATE.armory[id]=(STATE.armory[id]||0)+qty; renderArmory(); }
+
+// ------------------ Preseason ------------------
+function preseasonHistoryHTML(){
+  if(!STATE.preseason_history.length) return '';
+  const rows = STATE.preseason_history.map(h=>{
+    const e=envById(h.env_id); const roomList = (envById(h.env_id)&&envById(h.env_id).rooms)? envById(h.env_id).rooms : [];
+    const r=roomList.find(x=>x.room_id===h.room_id);
+    return '<tr><td>'+h.day+'</td><td>'+(e?e.title:h.env_id)+'</td><td>'+(r?(r.title||r.room_id):h.room_id)+'</td><td>'+(h.success?'✓':'✗')+'</td><td>'+ (h.loot||'-') +'</td></tr>';
+  }).join('');
+  return '<div class="card"><h3>Preseason Progress</h3>'+
+    '<table class="table"><thead><tr><th>Day</th><th>Environment</th><th>Room</th><th>Result</th><th>Loot</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function screenPreseasonDay(day){
+  STATE.phase="preseason"; setSeasonInfo(); updateProgressLabel(String(Math.round((day-1)/FLOW.PRE_DAYS*100))+'%');
+  let history = preseasonHistoryHTML();
+  const cards = envs().map(e=>{
+    const rooms = (e.rooms||[]).slice().sort((a,b)=> diffScore(a)-diffScore(b));
+    const unlocked = new Set(STATE.unlocked.filter(u=>u.env_id===e.env_id).map(u=>u.room_id));
+    const nextRoom = rooms.find(r=> !unlocked.has(r.room_id));
+    const rungs = rooms.map(r=> '<span class="rung '+(unlocked.has(r.room_id)?'done':'')+'" title="'+(r.title||r.room_id)+'"></span>').join('');
+    const ladder = rooms.map((r,i)=>{ const d = roomDemand(r);
+      return '<div class="small"><b>'+(i+1)+'.</b> '+(r.title||r.room_id)+' '+tagify(d.tags)+' <span class="badge">Diff '+d.difficulty+'</span></div>';
+    }).join('');
+    const label = nextRoom ? (nextRoom.title||nextRoom.room_id) : "Completed";
+    const disabled = nextRoom? "" : "disabled";
+    return '<div class="card"><h3>'+(e.title||e.env_id)+'</h3>'+
+      '<div class="subtitle">Ladder</div>'+
+      '<div class="small muted" style="margin:4px 0">'+rungs+'</div>'+
+      '<div style="max-height:160px; overflow:auto">'+ladder+'</div>'+
+      '<hr/>'+
+      '<div class="small">Next challenge: <b>'+label+'</b></div>'+
+      '<button class="run" data-env="'+e.env_id+'" '+disabled+'>Run Day '+day+'</button></div>';
+  }).join('');
+  $('screen').innerHTML = history+'<h2>Preseason • Day '+day+' / '+FLOW.PRE_DAYS+'</h2><div class="grid">'+cards+'</div>';
+  document.querySelectorAll('.run').forEach(b=> b.onclick = ()=> runPreDay(day, b.getAttribute('data-env')));
+}
+function screenPreDaySummary(payload){
+  const day = payload.day, env_id = payload.env_id, room_id = payload.room_id, success = payload.success, loot = payload.loot, league = payload.league, breakdown = payload.breakdown;
+  const e=envById(env_id); const roomList = (e&&e.rooms)? e.rooms:[]; const room=roomList.find(r=>r.room_id===room_id);
+  const d = breakdown||null;
+  const calc = (d && typeof d.score==='number' && typeof d.target==='number' && typeof d.chance==='number')
+    ? '<div class="small muted">Your team score '+d.score.toFixed(1)+' vs target '+d.target.toFixed(1)+' → chance '+Math.round(d.chance)+'%</div>'
+    : '';
+  const tagRow = (d && d.demand) ? '<p>'+tagify(d.demand.tags)+' <span class="badge">Diff '+d.demand.difficulty+'</span></p>' : '';
+  const idx=itemsIndex(); const lootBadge = loot ? itemBadgeHTML(idx.get(loot)) : '—';
+  const you = '<div class="card"><h3>Day '+day+' Result</h3>'+
+      '<p><b>'+ (e?e.title:env_id) +'</b> — '+ (room?(room.title||room_id):(room_id||'—')) +'</p>'+
+      tagRow+ calc +
+      '<p>Outcome: '+ (success?'<span class="badge" style="border-color:#2ea043;color:#bff3d1">Success</span>':'<span class="badge" style="border-color:#b74d4d;color:#f6c8c8">Failed</span>') +'</p>'+
+      '<p>Loot: '+ lootBadge +'</p>'+
+      '<button id="preContinue">'+ (day<FLOW.PRE_DAYS?'Continue':'Begin Season') +'</button></div>';
+  const others = '<div class="card"><h3>League Preseason Summary</h3><div class="log">'+ ((league||[]).join('<br/>') || '—') +'</div></div>';
+  $('screen').innerHTML = '<h2>Preseason Summary</h2>'+you+others;
+  $('preContinue').onclick = ()=>{ if(day<FLOW.PRE_DAYS) screenPreseasonDay(day+1); else startRegularSeason(); };
+}
+function runPreDay(day, env_id){
+  const e=envById(env_id);
+  const rooms = (e&&e.rooms?e.rooms:[]).slice().sort((a,b)=> diffScore(a)-diffScore(b));
+  const doneSet = new Set(STATE.unlocked.filter(u=>u.env_id===env_id).map(u=>u.room_id));
+  const nextRoom = rooms.find(r=> !doneSet.has(r.room_id));
+  let breakdown=null, success=false, loot=null;
+  if(nextRoom){
+    const ch = chanceToBeat(nextRoom, STATE.roster, STATE.equip, env_id);
+    breakdown = { chance: ch.chance, score: ch.breakdown.score, target: ch.breakdown.target, demand: ch.breakdown.demand };
+    const roll = Math.random()*100;
+    success = roll <= ch.chance;
+    if(success){
+      addUnlocked(env_id, nextRoom);
+      const pickId = pickDrop(env_id, nextRoom);
+      if(pickId){ addItem(pickId,1); loot=pickId; }
+    }
+  }
+  STATE.preseason_history.push({day, env_id, room_id:nextRoom?nextRoom.room_id:undefined, success, loot});
+  const league = minorTeams().map(t=>{ const envPick = pick(envs()); return '• '+t.name+' trained in '+(envPick?envPick.title:env_id); });
+  screenPreDaySummary({day, env_id, room_id:nextRoom?nextRoom.room_id:undefined, success, loot, league, breakdown});
+}
+
+// ------------------ Defense & Equip ------------------
+function miniPlayerCard(p){
+  const r = (p && p.ratings) ? p.ratings : {};
+  const S = (k)=> (typeof r[k] === 'number' ? Math.round(r[k] * 100) : 50);
+  const line = 'COM:'+S('combat')+' • PUZ:'+S('puzzle')+' • TAC:'+S('tactics')+' • RES:'+Math.round(S('clutch')*0.6 + S('endurance')*0.4);
+  return '<div class="card" style="padding:8px"><div><b>'+p.name+'</b> <span class="badge" style="margin-left:6px">'+(p.role||'-')+'</span></div><div class="small muted">'+line+'</div></div>';
+}
+function teamRosterGrid(team_id){
+  const roster = playersByTeamId(team_id);
+  if(!roster.length) return '<div class="small muted">No players listed.</div>';
+  return '<div class="grid">'+ roster.map(miniPlayerCard).join('') +'</div>';
+}
+function screenWeekSetup(week){
+  STATE.phase="season"; setSeasonInfo(); updateProgressLabel(String(Math.round((week-1)/FLOW.WEEKS*100))+'%');
+  const minWeek = STATE.fixturesMin[week-1]||[];
+  const myPair = minWeek.find(([h,a])=> h===STATE.player_team_id || a===STATE.player_team_id);
+  const oppId = myPair ? (myPair[0]===STATE.player_team_id? myPair[1] : myPair[0]) : null;
+  const oppTeam = oppId ? allTeams().find(t=>t.team_id===oppId) : null;
+
+  const unlocked = STATE.unlocked.slice().sort((a,b)=> a.score-b.score);
+  const opts = ['<option value="">—</option>'].concat(unlocked.map(u=> '<option value="'+u.env_id+'|'+u.room_id+'">'+ ((envById(u.env_id)&&envById(u.env_id).title)?envById(u.env_id).title:u.env_id) +' — '+ (u.title||u.room_id) +'</option>')).join('');
+  function dd(i){
+    return '<div><div class="small">Slot '+(i+1)+ (i===4?' (Boss)':'') +'</div><select id="slot'+i+'">'+opts+'</select></div>';
+  }
+
+  const eqIdx = itemsIndex();
+  const roster = allPlayers().filter(p=> STATE.roster.includes(p.name));
+  const rosterInfo = roster.map(p=>{
+    const s = playerStatBlock(p);
+    const eq = STATE.equip[p.name]; const it = eqIdx.get(eq);
+    const itemName = it ? (it.display && it.display.name ? it.display.name : (it.name || eq)) : '—';
+    const rar = it && it.rarity ? ' ('+it.rarity+')' : '';
+    return '<div class="card"><b>'+p.name+'</b><div class="small muted">'+
+      STAT_KEYS.map(k=> k.slice(0,3).toUpperCase()+':'+Math.round(s[k])).join(' • ')+
+      '</div><div class="small">Item: <span class="badge">'+itemName+rar+'</span></div></div>';
+  }).join('');
+
+  const equipHTML = roster.map(p=>{
+    const options = ['<option value="">—</option>'].concat(Object.keys(STATE.armory).map(id=>{ const it = eqIdx.get(id); const label = it ? ((it.display&&it.display.name?it.display.name:it.name||id)+' ('+(it.rarity||'Common')+')') : id; const tip = it && it.display && it.display.flavor ? it.display.flavor : ''; return '<option value="'+id+'" '+(STATE.equip[p.name]===id?'selected':'')+' title="'+tip+'">'+label+'</option>'; })).join('');
+    return '<div class="flex" style="gap:8px"><div style="min-width:150px"><b>'+p.name+'</b></div><select data-player="'+p.name+'" class="equipSel">'+options+'</select></div>';
+  }).join('');
+
+  const oppHeader = oppTeam ? '<div class="small muted">Attacking Team</div><h3 style="margin:4px 0">'+oppTeam.name+'</h3>' : '<div class="small muted">No opponent found this week.</div>';
+  const fixtureLine = myPair ? '<div class="small muted" style="margin-top:6px">'+ (allTeams().find(t=>t.team_id===myPair[0]).name) +' vs '+ (allTeams().find(t=>t.team_id===myPair[1]).name) +'</div>' : '';
+  const oppRoster = oppId ? teamRosterGrid(oppId) : '<div class="small muted">—</div>';
+
+  $('screen').innerHTML = '<h2>Week '+week+' • Defense & Equip</h2>'+
+    '<div class="card"><div class="flex" style="gap:12px;flex-wrap:wrap">'+ dd(0)+dd(1)+dd(2)+dd(3)+dd(4) +'</div>'+
+    '<p class="small muted">Rooms must be unlocked during Preseason. Slot 5 is the <b>Boss</b> room (combat-weighted checks).</p></div>'+
+    '<div class="card"><h3>Your Roster</h3><div class="grid">'+rosterInfo+'</div></div>'+
+    '<div class="card"><h3>Equip Items (persist)</h3>'+equipHTML+'</div>'+
+    '<div class="card">'+ oppHeader + fixtureLine + '<div style="margin-top:8px">'+oppRoster+'</div></div>'+
+    '<div class="card"><button id="btnSim">Simulate Week</button></div>';
+
+  for(let i=0;i<5;i++){ const el=$('slot'+i); if(el){ el.value = STATE.defense_plan[i]||""; el.onchange=(e)=>{ STATE.defense_plan[i]=e.target.value; }; } }
+  document.querySelectorAll('.equipSel').forEach(sel=> sel.onchange = (e)=>{ STATE.equip[e.target.getAttribute('data-player')]=e.target.value; });
+  $('btnSim').onclick = ()=> { simulateWeek(week); };
+}
+
+// ------------------ Fixtures & Weekly Sim ------------------
+function buildFixturesAndTables(){ initTables(); buildFixtures(); }
+function startRegularSeason(){
+  STATE.phase="season"; setSeasonInfo();
+  STATE.week=1; buildFixturesAndTables();
+  screenWeekSetup(STATE.week);
+}
+function pairHTML(home, away, week, isUser=false){
+  const ht = allTeams().find(t=>t.team_id===home); const at = allTeams().find(t=>t.team_id===away);
+  const hn = ht?ht.name:home; const an = at?at.name:away;
+  return '<div class="small '+(isUser?'':'muted')+'">'+(isUser?'Your Match: ':'')+hn+' vs '+an+'</div>';
+}
+function runPair(table, home, away){
+  const base = 40 + rng(20);
+  const pf = base + rng(30);
+  const pa = base + rng(30);
+  recordResult(table, home, pf, pa);
+  recordResult(table, away, pa, pf);
+  return {pf, pa};
+}
+function simulateWeek(week){
+  const minWeek = STATE.fixturesMin[week-1]||[];
+  const majWeek = STATE.fixturesMaj[week-1]||[];
+  const myPair = minWeek.find(([h,a])=> h===STATE.player_team_id || a===STATE.player_team_id);
+  let oppId = myPair ? (myPair[0]===STATE.player_team_id? myPair[1] : myPair[0]) : null;
+  const log = [];
+  let you=0, opp=0;
+  const plan = STATE.defense_plan.filter(Boolean);
+  for(let i=0;i<5;i++){
+    const boss = (i===4);
+    const sel = plan[i] || plan[plan.length-1] || (STATE.unlocked[0] ? (STATE.unlocked[0].env_id+'|'+STATE.unlocked[0].room_id) : "");
+    const parts = (sel||"|").split("|");
+    const env_id = parts[0]; const room_id = parts[1];
+    const e=envById(env_id); const r=(e&&e.rooms?e.rooms:[]).find(x=>x.room_id===room_id) || (e&&e.rooms?e.rooms[0]:null);
+    if(boss && r){ if(!r.mechanics_profile) r.mechanics_profile={}; r.mechanics_profile.tags = Array.from(new Set([].concat(r.mechanics_profile.tags||[], ["BOSS","COMBAT"]))); }
+    const ch = chanceToBeat(r, STATE.roster, STATE.equip, env_id);
+    const roll = Math.random()*100;
+    const success = roll <= ch.chance;
+    const delta = roomScoreDelta(success, boss);
+    you += delta;
+    log.push('You • '+ (e?e.title:env_id) +' — '+ (r?(r.title||room_id):room_id) +': roll '+roll.toFixed(1)+' vs '+Math.round(ch.chance)+'% → '+(success?'✓':'✗')+' (Δ '+delta+', Total '+you+')');
+  }
+  for(let i=0;i<5;i++){ const base=50; const roll=Math.random()*100; const success=roll<=base; const delta=roomScoreDelta(success, i===4); opp+=delta; log.push('Opp • Beat '+(i+1)+': roll '+roll.toFixed(1)+' vs '+base+'% → '+(success?'✓':'✗')+' (Δ '+delta+', Total '+opp+')'); }
+  STATE.week_results[week] = { you, opp, lines:log, oppId };
+
+  if(myPair){
+    const home = myPair[0], away=myPair[1];
+    const userIsHome = home===STATE.player_team_id;
+    recordResult(STATE.tableMin, home, userIsHome?you:opp, userIsHome?opp:you);
+    recordResult(STATE.tableMin, away, userIsHome?opp:you, userIsHome?you:opp);
+  }
+  for(const [h,a] of minWeek){ if(myPair && (h===myPair[0]&&a===myPair[1])) continue; runPair(STATE.tableMin, h,a); }
+  for(const [h,a] of majWeek){ runPair(STATE.tableMaj, h,a); }
+
+  screenWeekResult(week);
+}
+function standingsHTML2(){
+  return '<div class="card"><h3>Minor League Standings</h3>'+standingsHTML(STATE.tableMin)+'</div>'+
+         '<div class="card"><h3>Major League Standings</h3>'+standingsHTML(STATE.tableMaj)+'</div>';
+}
+function screenWeekResult(week){
+  const m = STATE.week_results[week];
+  const pb = '<div class="log">'+m.lines.join('<br/>')+'</div>';
+  const myPair = STATE.fixturesMin[week-1] ? STATE.fixturesMin[week-1].find(([h,a])=> h===STATE.player_team_id || a===STATE.player_team_id) : null;
+  const oppName = m.oppId ? (allTeams().find(t=>t.team_id===m.oppId)?.name||m.oppId) : "Opponent";
+  const fixtureHead = myPair ? pairHTML(myPair[0], myPair[1], week, true) : '';
+  $('screen').innerHTML = '<h2>Week '+week+' • Match & Standings</h2>'+
+    '<div class="card">'+fixtureHead+'<p><b>Final:</b> You '+m.you+' — '+oppName+' '+m.opp+'</p>'+pb+'</div>'+
+    '<div class="card"><h3>This Week\'s Fixtures</h3>'+
+      (STATE.fixturesMin[week-1] ? STATE.fixturesMin[week-1].map(([h,a])=> pairHTML(h,a,week, false)).join('') : '')+
+    '</div>'+
+    standingsHTML2()+
+    '<div class="card"><button id="weekContinue">'+(week<FLOW.WEEKS?'Next Week':'Proceed to Playoffs')+'</button></div>';
+  $('weekContinue').onclick = ()=>{ if(week<FLOW.WEEKS){ screenWeekSetup(week+1); } else { runPlayoffs(); } };
+}
+
+// ------------------ Playoffs & Movement ------------------
+function runPlayoffs(){
+  STATE.phase="playoffs"; setSeasonInfo(); updateProgressLabel("100%");
+  const minors = Object.values(STATE.tableMin).sort((a,b)=> b.W-a.W || (b.PF-b.PA)-(a.PF-a.PA));
+  const majors = Object.values(STATE.tableMaj).sort((a,b)=> a.W-b.W || (a.PF-a.PA)-(b.PF-b.PA));
+  const promote = minors.slice(0,2).map(r=>r.team_id);
+  const relegate = majors.slice(0,2).map(r=>r.team_id);
+  $('screen').innerHTML = '<h2>Playoffs & Movement</h2>'+
+    '<div class="card"><h3>Promoted to MAJOR</h3>'+promote.map(id=>'• '+(allTeams().find(t=>t.team_id===id)?.name||id)).join('<br/>')+'</div>'+
+    '<div class="card"><h3>Relegated to MINOR</h3>'+relegate.map(id=>'• '+(allTeams().find(t=>t.team_id===id)?.name||id)).join('<br/>')+'</div>'+
+    '<div class="card"><button id="toOffseason">Proceed to Offseason</button></div>';
+  for(const t of allTeams()){ if(promote.includes(t.team_id)) t.league="MAJOR"; if(relegate.includes(t.team_id)) t.league="MINOR"; }
+  $('toOffseason').onclick = ()=> runOffseason();
+}
+
+// ------------------ Offseason ------------------
+function runOffseason(){
+  STATE.phase="offseason"; setSeasonInfo();
+  const retired=[]; const changes=[];
+  for(const p of allPlayers()){
+    let r = STATE.ratings[p.name] ?? 50;
+    const delta = (-2 + Math.floor(Math.random()*5));
+    r = clamp(r+delta, 30, 99);
+    STATE.ratings[p.name]=r;
+    if(Math.random()<0.05){ retired.push(p.name); const idx = STATE.roster.indexOf(p.name); if(idx>-1) STATE.roster.splice(idx,1); }
+    else { if(delta!==0) changes.push(p.name+': '+(delta>0?'+':'')+delta); }
+  }
+  const retiredHTML = retired.length? retired.map(n=>'• '+n).join('<br/>') : '<div class="small muted">No retirements this year.</div>';
+  $('screen').innerHTML = '<h2>Offseason</h2>'+
+    '<div class="card"><h3>Player Development</h3><div class="log">'+(changes.join('<br/>')||'—')+'</div></div>'+
+    '<div class="card"><h3>Retirements</h3>'+retiredHTML+'</div>'+
+    '<div class="card"><button id="btnNewSeason">Start Next Season</button></div>';
+  $('btnNewSeason').onclick = ()=> startNextSeason();
+}
+function startNextSeason(){
+  STATE.season += 1;
+  screenStart();
+}
+
+// ------------------ New Season Setup ------------------
+function buildFreeAgents(){
+  const teamIds = new Set(allTeams().map(t=>t.team_id));
+  STATE.free_agents = allPlayers().filter(p=> !teamIds.has(p.team_id) || p.team_id==="FA");
+}
+function rollInitialRatings(){
+  for(const p of allPlayers()){ if(STATE.ratings[p.name]===undefined) STATE.ratings[p.name] = 45 + Math.floor(Math.random()*11); }
+}
+function startNewSeason(){
+  STATE.phase="preseason";
+  STATE.preseason_history=[]; STATE.unlocked=[]; STATE.defense_plan=["","","","",""]; STATE.equip={};
+  initTables(); buildFreeAgents(); rollInitialRatings();
+  screenChooseTeam();
+}
+function screenChooseTeam(){
+  const teams = minorTeams();
+  const grid = teams.map(t=>{
+    const meta=['env:'+(t.preferred_environment||'-'),'room:'+(t.preferred_room_type||'-')].concat(t.style_tags||[]);
+    return '<div class="card"><h3 style="margin-bottom:4px">'+t.name+'</h3>'+
+      '<div class="chips" style="margin-bottom:8px">'+meta.map(m=>'<span class="chip">'+m+'</span>').join('')+'</div>'+
+      '<div class="small subtitle" style="margin:6px 0 8px">Roster</div>'+
+      teamRosterGrid(t.team_id)+
+      '<div class="flex" style="margin-top:10px"><button class="pick" data-id="'+t.team_id+'">Manage this team</button></div>'+
+    '</div>';
+  }).join('');
+  $('screen').innerHTML = '<h2>Choose Your Team</h2><div class="grid">'+grid+'</div>';
+  document.querySelectorAll('.pick').forEach(b=> b.onclick=()=>{ STATE.player_team_id=b.getAttribute('data-id'); STATE.roster=playersByTeamId(STATE.player_team_id).map(p=>p.name); screenPreseasonDay(1); });
+}
+
+// ------------------ Boot ------------------
+async function boot(){
+  await loadFiles();
+  $('guaranteed').onchange = ()=> STATE.guaranteed = $('guaranteed').value==='on';
+  $('equipLimit').onchange = ()=> STATE.equip_limit = +$('equipLimit').value||1;
+  $('btnSave').onclick = exportSave;
+  $('btnQuickSave').onclick = quickSave;
+  $('fileLoad').addEventListener('change', (e)=>{ const f=e.target.files[0]; if(f) tryLoadFromFile(f); });
+  $('quickSavesInfo').textContent = tryLoadQuick() ? "Quick save available." : "No quick save.";
+  screenStart();
+}
+boot();
+</script>
+</body>
+</html>

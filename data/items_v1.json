@@ -1,0 +1,160 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2025-10-26T17:01:28.805026Z",
+  "items": [
+    {
+      "item_id": "spiked_boots",
+      "display": {
+        "name": "Spiked Boots",
+        "rarity": "uncommon",
+        "icon": "items/spiked_boots.png"
+      },
+      "effects": [
+        {
+          "target": {
+            "module_tag": "skill-checks:AGI"
+          },
+          "modifiers": {
+            "success_chance_delta": 0.05
+          }
+        },
+        {
+          "target": {
+            "tag": "hazard:fall"
+          },
+          "modifiers": {
+            "score_delta_on_success": 5
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "warm_grip_resin",
+      "display": {
+        "name": "Warm Grip Resin",
+        "rarity": "common",
+        "icon": "items/warm_grip_resin.png"
+      },
+      "effects": [
+        {
+          "target": {
+            "challenge_type": "skill_check"
+          },
+          "modifiers": {
+            "success_chance_delta": 0.02
+          }
+        },
+        {
+          "target": {
+            "env_id": "glacial_cavern"
+          },
+          "modifiers": {
+            "success_chance_delta": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "frost_ward_cloak",
+      "display": {
+        "name": "Frost Ward Cloak",
+        "rarity": "rare",
+        "icon": "items/frost_ward_cloak.png"
+      },
+      "effects": [
+        {
+          "target": {
+            "tag": "DOT:cold"
+          },
+          "modifiers": {
+            "score_delta_on_partial": 5
+          }
+        },
+        {
+          "target": {
+            "env_id": "glacial_cavern"
+          },
+          "modifiers": {
+            "success_chance_delta": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "glacier_heart",
+      "display": {
+        "name": "Glacier Heart",
+        "rarity": "epic",
+        "icon": "items/glacier_heart.png"
+      },
+      "effects": [
+        {
+          "target": {
+            "env_id": "glacial_cavern"
+          },
+          "modifiers": {
+            "success_chance_delta": 0.08,
+            "score_delta_on_success": 5
+          }
+        },
+        {
+          "target": {
+            "challenge_type": "timed_route"
+          },
+          "modifiers": {
+            "score_delta_on_success": 10
+          }
+        }
+      ],
+      "limits": {
+        "uses_per_match": 3
+      }
+    },
+    {
+      "item_id": "echoing_charm",
+      "display": {
+        "name": "Echoing Charm",
+        "rarity": "uncommon",
+        "icon": "items/echoing_charm.png"
+      },
+      "effects": [
+        {
+          "target": {
+            "challenge_type": "puzzle"
+          },
+          "modifiers": {
+            "success_chance_delta": 0.04,
+            "score_delta_on_success": 5
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "titan_band",
+      "display": {
+        "name": "Titan Band",
+        "rarity": "rare",
+        "icon": "items/titan_band.png"
+      },
+      "effects": [
+        {
+          "target": {
+            "challenge_type": "combat"
+          },
+          "modifiers": {
+            "success_chance_delta": 0.05,
+            "score_delta_on_success": 5
+          }
+        },
+        {
+          "target": {
+            "module_tag": "boss_phaselet"
+          },
+          "modifiers": {
+            "success_chance_delta": 0.03
+          }
+        }
+      ]
+    }
+  ]
+}

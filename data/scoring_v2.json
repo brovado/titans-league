@@ -1,0 +1,67 @@
+{
+  "version": "2.0",
+  "base_components": {
+    "speed": {
+      "weight": 0.25
+    },
+    "survivability": {
+      "weight": 0.2
+    },
+    "completion": {
+      "weight": 0.25
+    },
+    "loot": {
+      "weight": 0.15
+    },
+    "style": {
+      "weight": 0.15
+    }
+  },
+  "events_modifiers": [
+    {
+      "event": "boss_defeated",
+      "delta": "+50"
+    },
+    {
+      "event": "boss_enrage",
+      "delta": "-15"
+    },
+    {
+      "event": "wipe",
+      "delta": "-30"
+    },
+    {
+      "event": "flawless_puzzle",
+      "delta": "+10"
+    },
+    {
+      "event": "trap_triggered",
+      "delta": "-10"
+    },
+    {
+      "event": "rescue_play",
+      "delta": "+8"
+    },
+    {
+      "event": "crowd_chain",
+      "delta": "+12"
+    }
+  ],
+  "affinity_bonuses": {
+    "team_major_env_offense": "+5% completion/style",
+    "team_minor_env_offense": "+2% completion",
+    "defense_env_advantage": "+5% survivability difficulty mismatch"
+  },
+  "difficulty_scaling": {
+    "room_tier": {
+      "I": 1.0,
+      "II": 1.05,
+      "III": 1.1
+    },
+    "boss_tier": {
+      "A": 1.0,
+      "S": 1.08,
+      "SS": 1.15
+    }
+  }
+}

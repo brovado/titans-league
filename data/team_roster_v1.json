@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "leagues": {
+    "MAJOR": [
+      { "team_id": "phantom_theives", "name": "Phantom Theives" },
+      { "team_id": "frosted_drakes", "name": "Frosted Drakes" },
+      { "team_id": "rythem_and_blues", "name": "Rythem and Blues" },
+      { "team_id": "the_angry_birds", "name": "The Angry Birds" },
+      { "team_id": "the_fun_guys", "name": "The Fun Guys" },
+      { "team_id": "the_watch_overs", "name": "The Watch Overs" },
+      { "team_id": "the_poison_ivies", "name": "The Poison Ivies" },
+      { "team_id": "the_a_men", "name": "The A-Men" },
+      { "team_id": "howling_flayers", "name": "Howling Flayers" },
+      { "team_id": "men_of_the_night", "name": "Men of the Night" },
+      { "team_id": "wings_of_the_pheonix", "name": "Wings of the Pheonix" },
+      { "team_id": "crushers_of_disease", "name": "Crushers Of Disease" }
+    ],
+    "MINOR": [
+      { "team_id": "vendetta_of_the_passion", "name": "Vendetta Of The Passion" },
+      { "team_id": "aspiring_legacy", "name": "Aspiring Legacy" },
+      { "team_id": "passion_of_the_dead", "name": "Passion Of the dead" },
+      { "team_id": "the_ruby_snake_posse", "name": "The Ruby Snake Posse" },
+      { "team_id": "forge_maggots", "name": "Forge Maggots" },
+      { "team_id": "revenge_of_the_seduced", "name": "Revenge of The Seduced" },
+      { "team_id": "enigmas_of_the_inpure", "name": "Enigmas Of the Inpure" },
+      { "team_id": "mortal_ashes", "name": "Mortal Ashes" },
+      { "team_id": "heavens_thunder", "name": "Heavens Thunder" },
+      { "team_id": "swift_shade", "name": "Swift Shade" },
+      { "team_id": "lucky_charms", "name": "Lucky Charms" },
+      { "team_id": "behrtio", "name": "Behrtio" }
+    ]
+  }
+}
